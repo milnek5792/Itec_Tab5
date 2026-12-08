@@ -1,5 +1,5 @@
 /**
- * lv_conf.h — LVGL 9.2 pro Waveshare ESP32-S3-Touch-LCD-7B (1024×600, OPI PSRAM)
+ * lv_conf.h — LVGL 9.2 for M5Stack Tab5 (ESP32-P4, 1280×720, PSRAM)
  */
 #if 1
 #ifndef LV_CONF_H

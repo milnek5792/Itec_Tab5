@@ -1,5 +1,5 @@
 /*
- * Itec_Tab5 — Waveshare ESP32-S3-Touch-LCD-7B
+ * Itec_Tab5 — M5Stack Tab5 (ESP32-P4)
  * Phase A: RS485 9600 8E1 sniff → MQTT thermia/rs485/* + WiFi/MQTT NVS settings UI
  *
  * Official Thermia Online GW: sniff confirm code once, then disconnect.
@@ -7,6 +7,7 @@
  */
 
 #include <Arduino.h>
+#include <M5Unified.h>
 
 #include "app_version.h"
 #include "attenuation.h"
@@ -29,9 +30,17 @@ void setup() {
     delay(10);
   }
 
+  auto cfg = M5.config();
+  M5.begin(cfg);
+  // Landscape rotated 180° vs default (1) — USB on the other side (Windmi).
+  M5.Display.setRotation(3);
+  M5.Touch.setHoldThresh(800);
+  M5.Touch.setFlickThresh(24);
+
   Serial.println();
   Serial.printf("=== Itec Tab5 FW %s ===\n", APP_FW_VERSION);
   Serial.println(" Thermia / iTec Total Compact 12 — Phase A scaffold");
+  Serial.println(" Board: M5Stack Tab5 (ESP32-P4)");
   Serial.println(" RS485 sniff 9600 8E1 → MQTT thermia/rs485/*");
   Serial.println(" Official Online GW: one-shot confirm sniff, then disconnect");
   Serial.println("==============================================\n");
@@ -55,6 +64,7 @@ void setup() {
 }
 
 void loop() {
+  M5.update();
   netWifiTick();
   netMqttTick();
   rs485Tick();

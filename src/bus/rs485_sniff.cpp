@@ -112,10 +112,13 @@ void tickTestBeacon() {
 }  // namespace
 
 void rs485Init(void) {
-  // Thermia accessory bus: 9600 8E1
+  // Thermia accessory bus: 9600 8E1 — Tab5 SIT3088 (Windmi pinout)
+  pinMode(RS485_DIR_PIN, OUTPUT);
+  digitalWrite(RS485_DIR_PIN, LOW);  // receive / passive sniff
   Bus.begin(9600, SERIAL_8E1, RS485_RX_PIN, RS485_TX_PIN);
-  Serial.printf("[RS485] Serial1 9600 8E1 RX=%d TX=%d (passive sniff; TEST=no TX)\n",
-                RS485_RX_PIN, RS485_TX_PIN);
+  Serial.printf(
+      "[RS485] Serial1 9600 8E1 RX=%d TX=%d DIR=%d (passive sniff; TEST=no TX)\n",
+      RS485_RX_PIN, RS485_TX_PIN, RS485_DIR_PIN);
 }
 
 void rs485Tick(void) {

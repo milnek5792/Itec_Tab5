@@ -1,0 +1,5 @@
+{
+  "platformio-ide.defaultENV": "m5stack_tab5",
+  "platformio-ide.autoPreloadEnvTasks": true,
+  "platformio-ide.activateProjectOnTextEditorChange": false
+}
