@@ -158,7 +158,7 @@ void refreshDiagLabels() {
 
 void createDiag() {
   s_scrDiag = lv_obj_create(nullptr);
-  lv_obj_set_size(s_scrDiag, 1024, 600);
+  lv_obj_set_size(s_scrDiag, 1280, 720);
   lv_obj_set_style_bg_color(s_scrDiag, lv_color_hex(kBg), 0);
   lv_obj_remove_flag(s_scrDiag, LV_OBJ_FLAG_SCROLLABLE);
 
@@ -181,7 +181,7 @@ void createDiag() {
 
 void createSettings() {
   s_scrSet = lv_obj_create(nullptr);
-  lv_obj_set_size(s_scrSet, 1024, 600);
+  lv_obj_set_size(s_scrSet, 1280, 720);
   lv_obj_set_style_bg_color(s_scrSet, lv_color_hex(kBg), 0);
   lv_obj_remove_flag(s_scrSet, LV_OBJ_FLAG_SCROLLABLE);
 
@@ -246,7 +246,7 @@ void createSettings() {
   makeBtn(s_scrSet, 24, 196, 280, 44, "Ulozit a pripojit", onSaveConnect, kAccent);
 
   s_kb = lv_keyboard_create(s_scrSet);
-  lv_obj_set_size(s_kb, 1024, 320);
+  lv_obj_set_size(s_kb, 1280, 320);
   lv_obj_align(s_kb, LV_ALIGN_BOTTOM_MID, 0, 0);
   lv_obj_set_style_text_font(s_kb, &lv_font_montserrat_16, LV_PART_ITEMS);
   lv_keyboard_set_mode(s_kb, LV_KEYBOARD_MODE_TEXT_LOWER);

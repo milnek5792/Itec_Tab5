@@ -1,17 +1,19 @@
 # Itec_Tab5
 
-Ovládání / sniff **Thermia / IVAR iTec Total Compact 12** z panelu **Waveshare ESP32-S3-Touch-LCD-7B** (Tab5 family).
+Ovládání / sniff **Thermia / IVAR iTec Total Compact 12** z panelu **M5Stack Tab5** (ESP32-P4).
 
-Tab5 / Waveshare 7B control and RS485 sniff for Thermia iTec Total Compact 12.
+M5Stack Tab5 control and RS485 sniff for Thermia iTec Total Compact 12.
 
 ## Board
 
 | Item | Value |
 |------|--------|
-| MCU panel | Waveshare ESP32-S3-Touch-LCD-7B (1024×600 RGB + GT911) |
-| RS485 | Onboard SP3485 — UART1 `RX=GPIO15`, `TX=GPIO16`, auto DE/RE |
+| MCU panel | **M5Stack Tab5** — ESP32-P4 + ESP32-C6 (Wi-Fi SDIO), 1280×720, M5Unified |
+| RS485 | Onboard SIT3088 — UART1 `TX=G20`, `RX=G21`, `DIR/DE-RE=G34` (receive = DIR low) |
 | Link | **9600 8E1** (Thermia accessory bus, indoor port **123 Ext.**) |
 | Wiring | See project docs: A = white/brown+brown; **B = white/blue+green**; GND = white/green+blue; **+12 V leave disconnected** |
+
+Board JSON / PlatformIO board id: `m5stack-tab5-p4` (from Rotenso_Windmi). This is **not** an ESP32-S3 Waveshare 7B LCD panel.
 
 ## Official Thermia Online gateway (policy)
 
@@ -38,14 +40,16 @@ cp include/wifi_config.example.h include/wifi_config.h
 cp include/mqtt_config.example.h include/mqtt_config.h
 # edit local copies — do not commit passwords
 
-pio run -e waveshare_esp32s3_lcd7b
-pio run -e waveshare_esp32s3_lcd7b -t upload
-pio device monitor -e waveshare_esp32s3_lcd7b
+pio run -e m5stack_tab5
+pio run -e m5stack_tab5 -t upload
+pio device monitor -e m5stack_tab5
 ```
 
-DIP **UART1**, USB-C UART (CH343). Set `upload_port` in `platformio.ini` if needed.
+VS Code / Cursor: `.vscode/settings.json` sets default env `m5stack_tab5` so **Upload** uses Tab5. Extension recommendation: `platformio.platformio-ide`.
 
-Alias env: `waveshare-s3-7b`.
+Alias env: `tab5` (`pio run -e tab5`).
+
+Set `upload_port` in `platformio.ini` if the IDE does not auto-detect the Tab5 USB CDC port.
 
 ## MQTT (Phase A)
 
@@ -65,4 +69,4 @@ Commit only `*.example.h`. Real `wifi_config.h` / `mqtt_config.h` are gitignored
 
 ## Relation to Rotenso_Windmi
 
-Windmi is a **pattern catalog** (PlatformIO env, LVGL, Wi‑Fi/MQTT/NVS settings). This repo is a **fresh** Thermia project — not a fork of Rotenso protocol, splash art, or PZEM/ESP-NOW energy path.
+Windmi is a **pattern catalog** (PlatformIO `m5stack-tab5-p4` board/variant, M5Unified LVGL path, Wi‑Fi/MQTT/NVS settings). This repo is a **fresh** Thermia project — not a fork of Rotenso protocol, splash art, or PZEM/ESP-NOW energy path.
